@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spela Trailbound</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body class="play-page">
+  <header>
+    <a class="brand" href="./index.html">△ TRAILBOUND</a>
+    <a href="./index.html#spelet">Tillbaka till hemsidan</a>
+  </header>
+  <main>
+    <h1>Tallstigen</h1>
+    <div class="viewport" id="viewport">
+      <div class="hud">
+        <label>Energi <meter id="energy" min="0" max="100" value="100">100 %</meter></label>
+        <span>Distans <output id="distance">0 / 600 m</output></span>
+      </div>
+      <div class="overlay" id="overlay">
+        <div>
+          <p id="status" role="status">Laddar skogen…</p>
+          <button class="button" id="start" type="button" disabled>Starta loppet</button>
+        </div>
+      </div>
+    </div>
+    <p class="instructions">Styr med ← och → eller A och D. Hoppa med mellanslag. Håll ned ↓ eller S för att gå och återhämta energi.</p>
+    <div class="controls" aria-label="Spelkontroller">
+      <button type="button" data-control="left">← Vänster</button>
+      <button type="button" data-control="right">Höger →</button>
+      <button type="button" data-control="walk">Gå</button>
+      <button type="button" data-control="jump">Hoppa</button>
+    </div>
+  </main>
+  <script type="module">
+    import('./game.js').catch(error => {
+      document.querySelector('#status').textContent =
+        'Spelet kunde inte laddas. Kontrollera internetanslutningen och att webbläsaren stöder WebGL 2.';
+      console.error(error);
+    });
+  </script>
+</body>
+</html>

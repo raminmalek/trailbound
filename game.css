@@ -1,0 +1,89 @@
+.play-page {
+  background: #142d25;
+  color: #f5f3eb;
+}
+
+.play-page main {
+  width: min(1120px, 94vw);
+  margin: 0 auto 2rem;
+}
+
+.play-page h1 {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  margin: .25em 0;
+}
+
+.viewport {
+  position: relative;
+  height: clamp(300px, 63dvh, 680px);
+  overflow: hidden;
+  border: 1px solid #658074;
+  border-radius: 8px;
+  background: #315347;
+}
+
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud, .overlay {
+  position: absolute;
+  color: #f5f3eb;
+}
+
+.hud {
+  z-index: 1;
+  inset: .65rem .65rem auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .4rem;
+  pointer-events: none;
+}
+
+.hud > *, .overlay > div {
+  background: #142d25ee;
+  padding: .5rem .75rem;
+  border-radius: 4px;
+}
+
+.hud meter {
+  width: clamp(55px, 15vw, 125px);
+  accent-color: #e9b579;
+}
+
+.overlay {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+}
+
+.overlay[hidden] { display: none; }
+.overlay > div { max-width: 29rem; padding: 1.3rem; }
+.instructions { margin: .65rem 0; color: #d7e2d8; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.play-page button {
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  border: 0;
+  touch-action: none;
+}
+
+.play-page button:disabled { cursor: wait; opacity: .65; }
+.controls button {
+  padding: .5rem .8rem;
+  color: inherit;
+  background: #315347;
+  border-radius: 4px;
+}
