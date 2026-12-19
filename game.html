@@ -34,11 +34,21 @@
       <button type="button" data-control="jump">Hoppa</button>
     </div>
   </main>
-  <script type="module">
-    import('./game.js').catch(error => {
-      document.querySelector('#status').textContent =
-        'Spelet kunde inte laddas. Kontrollera internetanslutningen och att webbläsaren stöder WebGL 2.';
+  <script src="./game.js"></script>
+  <script>
+    const showLoadError = (message, error) => {
+      document.querySelector('#status').textContent = message;
       console.error(error);
+    };
+
+    import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js').then(THREE => {
+      try {
+        startTrailbound(THREE);
+      } catch (error) {
+        showLoadError('Spelet kunde inte starta. Kontrollera att webbläsaren stöder WebGL 2 och har grafikacceleration aktiverad.', error);
+      }
+    }, error => {
+      showLoadError('Three.js kunde inte laddas. Kontrollera internetanslutningen och försök igen.', error);
     });
   </script>
 </body>
