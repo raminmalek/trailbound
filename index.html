@@ -6,16 +6,17 @@
     <title>Trailbound | Ett spelprojekt</title>
     <link rel="stylesheet" href="style.css">
   </head>
-  <body>
+  <body class="home-page">
     <header>
       <a class="brand" href="#top">△ TRAILBOUND</a>
-      <nav>
+      <nav aria-label="Huvudmeny">
+        <a href="#top" aria-current="page">Hem</a>
         <a href="#om">Om oss</a>
         <a href="#spelet">Spelet</a>
         <a href="#plan">Utveckling</a>
       </nav>
     </header>
-    <main id="top">
+    <main id="top" class="site-content">
       <section class="hero">
         <div class="landscape" aria-hidden="true">
           <svg viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice">
@@ -55,18 +56,13 @@
           <span class="eyebrow">ETT OBEROENDE SPELPROJEKT · SVERIGE</span>
           <h1>Utanför<br><em>asfalten.</em></h1>
           <p>Tre vänner med en gemensam idé om att skapa ett spel som fångar känslan av att springa genom skog, över rötter och uppför backar.</p>
-          <a class="button" href="#spelet">Upptäck spelidén <span>↘</span></a>
+          <a class="button" href="#spelet">Upptäck spelidén <span aria-hidden="true">→</span></a>
         </div>
         <div class="hero-note">SKOG / TERRÄNG / UTHÅLLIGHET</div>
       </section>
       <section id="om" class="section">
-        <span class="eyebrow">01 / MÄNNISKORNA BAKOM</span>
-        <h2>Från löparspåret<br>till spelvärlden.</h2>
+        <h2>Om oss</h2>
         <p class="intro">Vi är Ramin, Emil och Marcus. Med våra intressen för löpning, äventyr och teknik utforskar vi vad som händer när vi kombinerar trail med spelutveckling och AI.</p>
-        <figure style="margin:2rem 0;max-width:760px">
-          <img src="image.png" alt="Ramin och Emil vid ett schackbord" width="960" height="720" loading="lazy" style="display:block;width:100%;height:auto;border-radius:16px">
-          <figcaption style="margin-top:.7rem;opacity:.75">Ramin och Emil, där idén började.</figcaption>
-        </figure>
         <div class="people">
           <article>
             <span class="initial">R</span>
@@ -87,10 +83,13 @@
             <p>AT-läkare som nyligen klarat AT-tentan. Fascinerad av AI-utvecklingen sedan tidigare och nyfiken på hur tekniken kan användas för att skapa spel tillsammans.</p>
           </article>
         </div>
+        <figure class="team-photo">
+          <img src="image.png" alt="Ramin och Emil vid ett schackbord" width="960" height="720" loading="lazy">
+          <figcaption>Ramin och Emil, där idén började.</figcaption>
+        </figure>
       </section>
       <section id="spelet" class="section game">
-        <span class="eyebrow">02 / VISIONEN</span>
-        <h2>Varje steg räknas.</h2>
+        <h2>Spelet</h2>
         <p class="intro">Ett webbaserat trailspel där vägen till målet handlar om mer än fart. Läs terrängen, välj tempo och hushålla med energin.</p>
         <a class="button" href="./game.html">Spela prototypen <span aria-hidden="true">↗</span></a>
         <div class="features">
@@ -112,20 +111,19 @@
         </div>
       </section>
       <section id="plan" class="section">
-        <span class="eyebrow">03 / RESAN DIT</span>
-        <h2>Vi börjar smått.</h2>
+        <h2>Utveckling</h2>
         <div class="steps">
           <div>
             <b>01</b>
             <h3>Idé & hemsida</h3>
             <p>Samla vår vision och skapa projektets hem på nätet.</p>
-            <small>NU</small>
+            <small>KLAR</small>
           </div>
           <div>
             <b>02</b>
             <h3>Spelbar prototyp</h3>
             <p>En löpare, en stig, hinder och ett enkelt energisystem.</p>
-            <small>PLANERAT</small>
+            <small>PROTOTYP SPELBAR</small>
           </div>
           <div>
             <b>03</b>
@@ -139,7 +137,45 @@
     <footer>
       <strong>△ TRAILBOUND</strong>
       <span>Ett hobbyprojekt av Ramin, Emil & Marcus · 2026</span>
-      <a href="#top">Till toppen ↑</a>
+      <a href="#top">Till startsidan</a>
     </footer>
+    <script>
+      const sections = [...document.querySelectorAll('.site-content > section')];
+      const menuLinks = [...document.querySelectorAll('nav a')];
+
+      function showPage(hash, focusHeading = false) {
+        const page = sections.find(section => section.id && '#' + section.id === hash) || sections[0];
+        const activeHash = page.id ? '#' + page.id : '#top';
+
+        for (const section of sections) {
+          section.hidden = section !== page;
+        }
+        for (const link of menuLinks) {
+          if (link.hash === activeHash) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+        if (focusHeading) {
+          const heading = page.querySelector('h1, h2');
+          heading.setAttribute('tabindex', '-1');
+          heading.focus({ preventScroll: true });
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        showPage(link.hash, true);
+      });
+
+      window.addEventListener('popstate', () => showPage(location.hash));
+      window.addEventListener('hashchange', () => showPage(location.hash));
+      showPage(location.hash);
+    </script>
   </body>
 </html>
